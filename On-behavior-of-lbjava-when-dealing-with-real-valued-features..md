@@ -56,7 +56,7 @@ Badges (table for same amount of constant real features as discrete features)
 
 Badges (table for same amount of of random Gaussian real features as discrete features)
 
- | Condition\Algorithm          | SparsePerceptron | SparseWinnow | NaiveBayes |
+| Condition\Algorithm          | SparsePerceptron | SparseWinnow | NaiveBayes |
 |------------------------------|------------------|--------------|------------|
 | 1 round w/o real features    | 100.0            | 95.745       | 100.0      |
 | 1 round w/ real features     | 55.319           | 56.383       | 100.0      |
@@ -66,5 +66,7 @@ Badges (table for same amount of of random Gaussian real features as discrete fe
 | 50 rounds w/ real features   | 74.468           | 87.234       | 100.0      |
 | 100 rounds w/o real features | 100.0            | 100.0        | 100.0      |
 | 100 rounds w real features   | 86.170           | 100.0        | 100.0      |
+
+
 
 The conclusion made here is that, as more number of real-valued features are added, more training iterations are need to train the system. 
