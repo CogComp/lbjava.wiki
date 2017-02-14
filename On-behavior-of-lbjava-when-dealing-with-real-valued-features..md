@@ -69,4 +69,4 @@ Badges (table for same amount of of random Gaussian real features as discrete fe
 
 
 
-The conclusion made here is that, as more number of real-valued features are added, more training iterations are need to train the system. 
+The conclusion made here is that, as more number of real-valued features are added, more training iterations are need to train the system, and there is no clear issues with real-valued features. 
