@@ -37,7 +37,7 @@ real[] GaussianRealFeatures(Document d) <- {
 }
 ```
 
-I used bash scripts to run test on several algorithms.
+I used bash scripts to run test on several algorithms. I wrote an python script that modifies the lbj file to make things easier. The script can be found at https://github.com/Slash0BZ/Cogcomp-Utils/blob/master/LBJava/modify_lbj_file.py
 
 ### Result Tables
 NewsGroup (table for single real feature)
