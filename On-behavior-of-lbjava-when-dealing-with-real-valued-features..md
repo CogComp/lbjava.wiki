@@ -76,7 +76,20 @@ NewsGroup (table for the same amount of Gaussian random real features as discret
 
 ### Methodology
 
-Similar to the NewsGroup examples above, the constant real features are the same, and the multiple real features are added through 
+Similar to the NewsGroup examples above, the constant real features are the same.
+
+The multiple real features are added through 
+
+```
+real[] RealFeatures3(String line) <- {
+    for(int i = 0; i < line.length(); i++){
+        int k = 3;
+        sense k;
+    }
+}
+```
+
+The random multiple real features are added through 
 
 ```
 real[] GaussianRealFeatures(String line) <- {
