@@ -2,6 +2,8 @@ There was speculations about lbjava failing when using real-valued features.
 
 Thanks to @Slash0BZ (Ben Zhou) we did a comprehensive experiments, running a few example problems, with different number of real-valued features, across different algorithms, and different number of iterations. 
 
+### NewsGroup Experiments
+
 NewsGroup (table for single real feature)
 
 | Condition\Algorithm          | SparseAveragedPerceptron | SparseWinnow | PassiveAggresive | SparseConfidenceWeighted | BinaryMIRA |
