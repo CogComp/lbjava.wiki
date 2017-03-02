@@ -183,13 +183,19 @@ Further with some changes to make the code work on my local machine, POSTrain wa
 
 ## Results 
 
-| rounds\features | without real features | with real features |
-|-----------------|-----------------------|--------------------|
-| 50              | 96.525                | 96.420             |
-| 100             | 96.600                | 96.556             |
-| 150             | 96.599                | 96.568             |
-| 200             | 96.610                | 96.588             |
-| 250             | 96.613                | 96.593             |
+| rounds\features | without real features | with real features |  Difference | 
+|-----------------|-----------------------|--------------------|------------
+| 50              | 96.525                | 96.420             |  0.105  | 
+| 100             | 96.600                | 96.556             |  0.044  | 
+| 150             | 96.599                | 96.568             |  0.031  | 
+| 200             | 96.610                | 96.588             |  0.022  | 
+| 250             | 96.613                | 96.593             |  0.02  | 
+
+0.044
+0.031
+0.022
+0.02
+
 
 ## Result validation
 
