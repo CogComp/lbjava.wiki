@@ -193,6 +193,8 @@ Further with some changes to make the code work on my local machine, POSTrain wa
 | 300             | 96.610                | 96.596             | 0.014      |
 | 350             | 96.609                | 96.593             | 0.016      |
 | 400             | 96.604                | 96.583             | 0.021      |
+| 450             | 96.598                | 96.587             | 0.011      |
+| 500             | 96.589                | 96.582             | 0.007      |
 
 ## Result validation
 
