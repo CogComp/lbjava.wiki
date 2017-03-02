@@ -182,3 +182,69 @@ Then I modified the code in POSTaggerKnown$$1.java, which is the extractor for t
 Further with some changes to make the code work on my local machine, POSTrain was able to be ran without errors.
 
 ## Results 
+
+### Original Result, 50 rounds of training, default settings
+
+```
+
+Label   Precision Recall    F1    LCount PCount
+------------------------------------------------
+#          100.000 100.000 100.000     15     15
+$          100.000 100.000 100.000    943    943
+''         100.000  99.904  99.952   1045   1044
+,          100.000 100.000 100.000   6876   6876
+-LRB-      100.000 100.000 100.000    186    186
+-RRB-      100.000 100.000 100.000    187    187
+.          100.000 100.000 100.000   5381   5381
+:          100.000 100.000 100.000    752    752
+CC          99.661  99.631  99.646   3250   3249
+CD          99.230  98.860  99.044   4823   4805
+DT          99.444  99.204  99.324  11183  11156
+EX          94.656  98.413  96.498    126    131
+FW          30.769  26.667  28.571     30     26
+IN          96.644  98.607  97.615  13492  13766
+JJ          91.992  91.029  91.508   8215   8129
+JJR         80.042  89.125  84.340    423    471
+JJS         92.336  94.757  93.530    267    274
+LS          88.889  53.333  66.667     15      9
+MD          99.293  99.763  99.528   1267   1273
+NN          95.464  96.647  96.052  17834  18055
+NNP         97.486  95.340  96.401  13177  12887
+NNPS        26.254  52.353  34.971    170    339
+NNS         98.086  97.891  97.988   8061   8045
+PDT         61.702  65.909  63.736     44     47
+POS         97.614  99.373  98.485   1276   1299
+PRP         99.502  99.773  99.638   2205   2211
+PRP$        99.532  99.532  99.532   1068   1068
+RB          93.296  89.716  91.471   4405   4236
+RBR         77.119  67.159  71.795    271    236
+RBS         83.077  78.261  80.597     69     65
+RP          71.279  68.766  70.000    397    383
+SYM        100.000  90.909  95.238     11     10
+TO          99.966 100.000  99.983   2913   2914
+UH          76.923  58.824  66.667     17     13
+VB          96.326  93.927  95.111   3573   3484
+VBD         96.055  94.497  95.270   4561   4487
+VBG         91.480  92.757  92.114   1933   1960
+VBN         86.730  90.543  88.596   2707   2826
+VBP         93.459  92.204  92.827   1565   1544
+VBZ         96.880  96.476  96.677   2639   2628
+WDT         97.798  91.267  94.420    584    545
+WP          98.587  98.587  98.587    283    283
+WP$        100.000 100.000 100.000     37     37
+WRB         99.344  99.671  99.507    304    305
+``         100.000 100.000 100.000   1074   1074
+------------------------------------------------
+Accuracy    96.532    -       -      -    129654
+
+```
+
+## Result validation
+
+I also validated the result to make sure that the new 25 dimension vector is added to the feature vector. I first checked the size of lexicon and confirmed there is a 25 growth in size, which is from 51359 unique features to 51384 unique features for each example.
+
+Then I also checked the values of features, and confirmed that the discrete features have value 1.0 / 0.0 and the real features have a double number as value.
+
+## Conclusions
+
+The introduction of new feature vector slightly improved the performance of POS tagger. Thanks to Daniel and Bhargav who greatly helped and guided me through this process.
