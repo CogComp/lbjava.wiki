@@ -239,6 +239,61 @@ Accuracy    96.532    -       -      -    129654
 
 ```
 
+### Result with additional features, 50 rounds of training, default settings
+
+```
+
+Label   Precision Recall    F1    LCount PCount
+------------------------------------------------
+#          100.000 100.000 100.000     15     15
+$          100.000 100.000 100.000    943    943
+''         100.000  99.617  99.808   1045   1041
+,          100.000 100.000 100.000   6876   6876
+-LRB-      100.000 100.000 100.000    186    186
+-RRB-      100.000 100.000 100.000    187    187
+.          100.000 100.000 100.000   5381   5381
+:          100.000 100.000 100.000    752    752
+CC          99.569  99.538  99.554   3250   3249
+CD          98.823  99.191  99.007   4823   4841
+DT          99.223  99.294  99.258  11183  11191
+EX          92.647 100.000  96.183    126    136
+FW          50.000  16.667  25.000     30     10
+IN          95.896  99.059  97.452  13492  13937
+JJ          92.989  90.091  91.517   8215   7959
+JJR         86.649  78.251  82.236    423    382
+JJS         95.785  93.633  94.697    267    261
+LS          90.909  66.667  76.923     15     11
+MD          98.521  99.921  99.216   1267   1285
+NN          95.861  95.968  95.915  17834  17854
+NNP         97.922  94.399  96.128  13177  12703
+NNPS        27.350  75.294  40.125    170    468
+NNS         98.423  97.531  97.975   8061   7988
+PDT         53.226  75.000  62.264     44     62
+POS         97.027  99.765  98.377   1276   1312
+PRP         99.053  99.592  99.322   2205   2217
+PRP$        99.532  99.625  99.579   1068   1069
+RB          94.251  87.832  90.928   4405   4105
+RBR         66.369  82.288  73.476    271    336
+RBS         77.500  89.855  83.221     69     80
+RP          66.514  73.048  69.628    397    436
+SYM         90.000  81.818  85.714     11     10
+TO          99.966 100.000  99.983   2913   2914
+UH          90.909  58.824  71.429     17     11
+VB          96.666  94.123  95.377   3573   3479
+VBD         95.989  94.979  95.482   4561   4513
+VBG         89.980  94.309  92.094   1933   2026
+VBN         85.827  92.168  88.885   2707   2907
+VBP         91.791  94.313  93.035   1565   1608
+VBZ         96.045  96.628  96.335   2639   2655
+WDT         95.922  92.637  94.251    584    564
+WP          98.566  97.173  97.865    283    279
+WP$        100.000 100.000 100.000     37     37
+WRB         99.671  99.671  99.671    304    304
+``         100.000 100.000 100.000   1074   1074
+------------------------------------------------
+Accuracy    96.420    -       -      -    129654
+
+```
 ## Result validation
 
 I also validated the result to make sure that the new 25 dimension vector is added to the feature vector. I first checked the size of lexicon and confirmed there is a 25 growth in size, which is from 51359 unique features to 51384 unique features for each example.
@@ -247,4 +302,4 @@ Then I also checked the values of features, and confirmed that the discrete feat
 
 ## Conclusions
 
-The introduction of new feature vector slightly improved the performance of POS tagger. Thanks to Daniel and Bhargav who greatly helped and guided me through this process.
+The introduction of new feature vector slightly decreased the performance of POS tagger. Thanks to Daniel and Bhargav who greatly helped and guided me through this process.
