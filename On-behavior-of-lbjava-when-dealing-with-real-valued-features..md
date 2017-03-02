@@ -196,6 +196,12 @@ Further with some changes to make the code work on my local machine, POSTrain wa
 | 450             | 96.598                | 96.587             | 0.011      |
 | 500             | 96.589                | 96.582             | 0.007      |
 
+Above is the results table. I ran two threads using different model files and the same data files. Column 2 is the result of POS performances after introducing the real features produced from phrasesim mentioned in the introduction section. Column 3 is the result of the original feature vector defined on the Github page of POS. 
+
+Everything else except for the feature vector is the same across these two different trails. 
+
+Some observations: the accuracy of both settings start to drop at round 250 to 300, and the accuracy differences of these two settings kept dropping until both settings are overfitting. However, there is no sign of the new feature vector with the phrasesim features has a better performance than the original features. 
+
 ## Result validation
 
 I also validated the result to make sure that the new 25 dimension vector is added to the feature vector. I first checked the size of lexicon and confirmed there is a 25 growth in size, which is from 51359 unique features to 51384 unique features for each example.
