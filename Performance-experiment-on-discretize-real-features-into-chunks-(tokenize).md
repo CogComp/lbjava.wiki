@@ -32,18 +32,21 @@ In this case the discrete representation of each number now has a sense of the p
 
 #### Continuous extraction
 
-
-### Support Vector Machine
-
-| rounds\algorithm | real features (time) | discrete features with chunk of 5 (time) | discrete features with chunk of 10 (time) | discrete features with chunk of 20 (time) |
+| rounds\algorithm | real features (time) | discrete features with chunk of 5 (time) | discrete features with chunk of 20 (time) | discrete features with chunk of 50 (time) |
 |------------------|----------------------|------------------------------------------|-------------------------------------------|-------------------------------------------|
-| 10               | 84.4 (7.48 s)        | 74.8 (6.2 s)                             | 73.2 (6.2 s)                              | 73.6 (5.6 s)                              |
-| 50               | 84.4 (17.87 s)       | 74.8 (13.41 s)                           | 73.2 (10.5 s)                             | 73.6 (8.9 s)                              |
-| 100              | 84.4 (31.12 s)       | 74.8 (20.46 s)                           | 73.2 (15.4 s)                             | 73.8 (13.31 s)                            |
+| 10               | 84 (8.35 s)          | 75.8 (27.02 s)                           | 76.6 (7.8 s)                              | 75.8 (6.19 s)                             |
+| 50               | 83.4 (9.98 s)        | 74.4 (40.71 s)                           | 75.2 (14.91 s)                            | 76.0 (8.95 s)                             |
+| 100              | 83.6 (12.63 s)       | 73.0 (66 s)                              | 72.8 (20.29 s)                            | 75.6 (12.47 s)                            |
 
 ## Code and observations
 
 The code and data I used can be found at https://github.com/Slash0BZ/Cogcomp-Utils/tree/master/discretization-experiment.
+
+Through observations, we can see that the learner performs better with the chunk size increased in the normal extraction, however, it is not the case with the continuous extraction. 
+
+My thinking is that for the normal extraction, the features are too sparse if the chunk size is small. There is a large probability that the feature extracted in the evaluation set is never seen in the training set, so the new features mean nothing while they should have a quantity meaning in the original real feature set.
+
+Another observation is that the time required for the continuous feature extraction is very large and it drops with the chunk size improved. It aligns with the theory since smaller chunk size leads to more features.
 
 ## Improvements
 
