@@ -38,15 +38,47 @@ In this case the discrete representation of each number now has a sense of the p
 | 50               | 83.4 (9.98 s)        | 74.4 (40.71 s)                           | 75.2 (14.91 s)                            | 76.0 (8.95 s)                             |
 | 100              | 83.6 (12.63 s)       | 73.0 (66 s)                              | 72.8 (20.29 s)                            | 75.6 (12.47 s)                            |
 
+### Support Vector Machine
+
+#### Normal extraction
+
+| rounds\algorithm | real features (time) | discrete features with chunk of 5 (time) | discrete features with chunk of 20 (time) | discrete features with chunk of 50 (time) |
+|------------------|----------------------|------------------------------------------|-------------------------------------------|-------------------------------------------|
+| 10               | 84.4 (7.48 s)        | 64.0 (8.3 s)                             | 75.2 (7.83 s)                             | 78.6 (7.60 s)                             |
+| 50               | 84.4 (17.87 s)       | 64.0 (20.06 s)                           | 75.2 (19.88 s)                            | 78.6 (16.51s)                             |
+| 100              | 84.4 (31.12 s)       | 64.2 (43.5 s)                            | 75.2 (33.75 s)                            | 78.6 (39.1 s)                             |
+
+#### Continuous extraction
+
+| rounds\algorithm | real features (time) | discrete features with chunk of 5 (time) | discrete features with chunk of 20 (time) | discrete features with chunk of 50 (time) |
+|------------------|----------------------|------------------------------------------|-------------------------------------------|-------------------------------------------|
+| 10               | 84.4 (7.48 s)        | FAILED                                   | 75.4 (27.32 s)                            | 79.0 (12.51 s)                            |
+| 50               | 84.4 (17.87 s)       | FAILED                                   | FAILED                                    | 79.0 (37.74 s)                            |
+| 100              | 84.4 (31.12 s)       | FAILED                                   | FAILED                                    | FAILED                                    |
+
+FAILED are due to timeout.
+
 ## Code and observations
 
 The code and data I used can be found at https://github.com/Slash0BZ/Cogcomp-Utils/tree/master/discretization-experiment.
 
-Through observations, we can see that the learner performs better with the chunk size increased in the normal extraction, however, it is not the case with the continuous extraction. 
+Through observations, we can see that generally the learner performs better with the chunk size increased in the normal extraction.
 
 My thinking is that for the normal extraction, the features are too sparse if the chunk size is small. There is a large probability that the feature extracted in the evaluation set is never seen in the training set, so the new features mean nothing while they should have a quantity meaning in the original real feature set.
 
-Another observation is that the time required for the continuous feature extraction is very large and it drops with the chunk size improved. It aligns with the theory since smaller chunk size leads to more features.
+For the continuous extraction, since every real number now addresses all previous chunk discrete features, making thus the overlap of evaluation set features and training set features is occupying a larger portion, making the effect described above less significant.
+
+Another observation is that generally the continuous extraction takes more time, and it makes sense since there are much more features in this extracting methodology. 
+
+In conclusion, while the discretized features can produce pretty close results to the real features, (79 comparing to 84.4 at the closest point), it does not make sense to use discretized features in a task like this. 
+
+When we are using Sparse Averaged Perceptron with the normal extraction, the learner takes around the similar amount of time, assigning one feature to every original real number but producing a lower accuracy. 
+
+Sparse Averaged Perceptron with continuous extraction does not perform nearly as well, while taking a significantly longer time due to more than one features for each original real feature.
+
+For the closest result, SVM with continuous features constantly fail due to time out, since the original 100 features are now having a maximum 4000 distinct features, making it extremely time-consuming and not accurate enough to make it worth.
+
+Another reason not to discretize is that different chunk sizes give different results, and thus it takes time to research on what is the optimal chunk size to use, making using the original real feature set a more practical way.
 
 ## Improvements
 
